@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Иса — Портфолио</title>
+<title>Иса — Портфолио PRO</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
@@ -14,6 +15,7 @@ body{
 background: linear-gradient(135deg,#7b2ff7,#a855f7);
 color:#fff;
 padding:20px;
+overflow-x:hidden;
 }
 
 .container{
@@ -25,7 +27,12 @@ padding:40px;
 box-shadow:0 20px 60px rgba(0,0,0,0.6);
 position:relative;
 overflow:hidden;
+animation:fadeIn 1s ease;
 }
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);} 
+to{opacity:1;transform:translateY(0);} }
 
 header{
 display:flex;
@@ -39,8 +46,21 @@ color:#aaa;
 margin:0 12px;
 text-decoration:none;
 transition:.3s;
+position:relative;
 }
 
+nav a::after{
+content:'';
+position:absolute;
+width:0%;
+height:2px;
+bottom:-5px;
+left:0;
+background:#a855f7;
+transition:.3s;
+}
+
+nav a:hover::after{width:100%;}
 nav a:hover{color:#fff;}
 
 .hero{
@@ -61,6 +81,7 @@ margin-bottom:15px;
 color:#bbb;
 margin-bottom:25px;
 font-size:18px;
+line-height:1.6;
 }
 
 .buttons{
@@ -76,11 +97,15 @@ cursor:pointer;
 border:none;
 font-weight:600;
 transition:.3s;
+display:flex;
+align-items:center;
+gap:8px;
 }
 
 .btn-primary{
 background:linear-gradient(90deg,#ff7e5f,#a855f7);
 color:#fff;
+box-shadow:0 0 15px rgba(168,85,247,0.6);
 }
 
 .btn-secondary{
@@ -89,7 +114,7 @@ border:1px solid #a855f7;
 color:#fff;
 }
 
-.btn:hover{transform:scale(1.08);}
+.btn:hover{transform:scale(1.1);box-shadow:0 0 20px #a855f7;}
 
 .hero img{
 width:320px;
@@ -98,13 +123,47 @@ filter:grayscale(100%);
 transition:.4s;
 }
 
-.hero img:hover{filter:grayscale(0);}
+.hero img:hover{filter:grayscale(0) scale(1.05);}
 
-section{margin-top:50px;}
+section{margin-top:60px;animation:fadeIn 1.2s ease;}
 
-h2{margin-bottom:15px;font-size:28px;}
+h2{
+margin-bottom:15px;
+font-size:30px;
+color:#fff;
+}
+
+.about-box, .contact-box{
+background:#121426;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(168,85,247,0.2);
+}
 
 ul{padding-left:20px;line-height:1.8;}
+
+.skills li{margin-bottom:8px;}
+
+.socials{
+display:flex;
+gap:15px;
+margin-top:15px;
+}
+
+.socials a{
+color:#fff;
+font-size:20px;
+padding:10px;
+border-radius:50%;
+background:#1a1d35;
+transition:.3s;
+}
+
+.socials a:hover{
+background:#a855f7;
+box-shadow:0 0 15px #a855f7;
+transform:scale(1.2);
+}
 
 footer{
 margin-top:50px;
@@ -112,7 +171,6 @@ text-align:center;
 color:#aaa;
 }
 
-/* эффекты */
 .container::before{
 content:'';
 position:absolute;
@@ -158,11 +216,11 @@ opacity:0.6;
 <section class="hero" id="home">
 <div class="hero-text">
 <h1>Иса<br>Web Developer</h1>
-<p>Я начинающий, но перспективный веб-разработчик. Создаю современные, стильные и адаптивные сайты с нуля.</p>
+<p>Я начинающий, но амбициозный веб-разработчик. Создаю современные сайты с красивым дизайном, анимациями и удобным интерфейсом. Постоянно развиваюсь и стремлюсь стать профессионалом в IT.</p>
 
 <div class="buttons">
-<button class="btn btn-primary" onclick="scrollToSection('about')">Обо мне</button>
-<button class="btn btn-secondary" onclick="scrollToSection('contacts')">Связаться</button>
+<button class="btn btn-primary" onclick="scrollToSection('about')"><i class="fas fa-user"></i> Обо мне</button>
+<button class="btn btn-secondary" onclick="scrollToSection('contacts')"><i class="fas fa-envelope"></i> Связаться</button>
 </div>
 </div>
 
@@ -171,25 +229,35 @@ opacity:0.6;
 
 <section id="about">
 <h2>Обо мне</h2>
-<p>Меня зовут Иса, я начинающий веб-разработчик, который активно развивается в сфере IT. Я изучаю современные технологии и создаю красивые сайты.</p>
-<p>Моя цель — стать профессиональным разработчиком и работать над крутыми проектами, создавая удобные и стильные интерфейсы.</p>
+<div class="about-box">
+<p>Меня зовут Иса, я начинающий веб-разработчик, который уверенно движется к профессиональному уровню. Я изучаю HTML, CSS и JavaScript, создаю современные сайты и постоянно совершенствую свои навыки.</p>
+<p>Мне нравится делать не просто сайты, а красивые и удобные интерфейсы, которые приятно использовать. Я уделяю внимание дизайну, анимациям и адаптивности, чтобы проекты выглядели круто на любых устройствах.</p>
+<p>Моя цель — стать сильным разработчиком, работать с интересными проектами и зарабатывать в IT, создавая качественные продукты.</p>
+</div>
 </section>
 
 <section id="skills">
 <h2>Навыки</h2>
-<ul>
-<li>HTML5 — уверенная верстка</li>
-<li>CSS3 — стили и анимации</li>
+<ul class="skills">
+<li>HTML5 — качественная верстка</li>
+<li>CSS3 — дизайн, анимации, эффекты</li>
 <li>JavaScript — базовая логика</li>
-<li>Адаптивный дизайн</li>
+<li>Адаптивный дизайн (Mobile First)</li>
 </ul>
 </section>
 
 <section id="contacts">
 <h2>Контакты</h2>
-<p>📧 Email: isa.dev@mail.com</p>
-<p>📞 Телефон: +7 700 258 0790</p>
-<p>💬 Telegram: @isa_dev</p>
+<div class="contact-box">
+<p><i class="fas fa-envelope"></i> Email: isa.dev@mail.com</p>
+<p><i class="fas fa-phone"></i> Телефон: +7 700 258 0790</p>
+
+<div class="socials">
+<a href="#"><i class="fab fa-telegram"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+</div>
+</div>
 </section>
 
 <footer>
@@ -202,7 +270,3 @@ opacity:0.6;
 function scrollToSection(id){
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
-</script>
-
-</body>
-</html>
